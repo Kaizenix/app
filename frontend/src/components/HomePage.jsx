@@ -139,10 +139,11 @@ const HomePage = () => {
       </nav>
 
       {/* Chat Widget Trigger */}
-      <div className="fixed bottom-8 right-8 z-40">
+      <div className="fixed bottom-8 right-8 z-50">
         <Button
           onClick={() => setShowChat(true)}
-          className="bg-black text-white hover:bg-gray-800 rounded-full px-4 py-2 text-sm shadow-lg hover:scale-105 transition-transform"
+          className="bg-black text-white hover:bg-gray-800 rounded-full px-4 py-2 text-sm shadow-lg hover:scale-105 transition-transform relative"
+          style={{ zIndex: 9999 }}
         >
           Need help? Chat with IfalAI!
         </Button>
