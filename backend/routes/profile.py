@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from models import ProfileData
-from server import get_database
+from database import get_database
 
 router = APIRouter(prefix="/api/profile", tags=["profile"])
 
