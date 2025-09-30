@@ -15,4 +15,4 @@ async def get_database():
     return db
 
 async def close_database():
-    client.close()\n
+    client.close()
