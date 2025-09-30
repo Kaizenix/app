@@ -317,9 +317,15 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Loading Screen Animation"
+    - "Main Page Layout & Design"
+    - "Navigation System"
+    - "Theme Toggle"
+    - "Chat Widget Integration"
+    - "Backend Integration"
   stuck_tasks: []
-  test_all: false
+  test_all: true
   test_priority: "high_first"
 
 agent_communication:
