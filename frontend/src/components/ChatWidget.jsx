@@ -39,27 +39,49 @@ const ChatWidget = ({ isOpen, onClose }) => {
     setMessages(prev => [...prev, userMessage]);
     setInputMessage('');
 
-    // Simulate bot response
-    setTimeout(() => {
-      const botResponses = [
-        "Thanks for your message! Ifal is currently working on amazing projects.",
-        "I can help you learn more about Ifal's work in web development and design.",
-        "Feel free to check out Ifal's portfolio and connect on LinkedIn!",
-        "Ifal specializes in Next.js, Motion, Framer, and Webflow development.",
-        "Would you like to know more about any specific project or technology?"
-      ];
-      
-      const randomResponse = botResponses[Math.floor(Math.random() * botResponses.length)];
-      
+    try {
+      // Generate or get session ID
+      let sessionId = localStorage.getItem('chatSessionId');
+      if (!sessionId) {
+        sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('chatSessionId', sessionId);
+      }
+
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      const response = await fetch(`${BACKEND_URL}/api/chat/message`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: inputMessage,
+          session_id: sessionId
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        const botMessage = {
+          id: Date.now() + 1,
+          text: data.response,
+          sender: 'bot',
+          timestamp: new Date(data.timestamp)
+        };
+        setMessages(prev => [...prev, botMessage]);
+      } else {
+        throw new Error('Failed to get response');
+      }
+    } catch (error) {
+      console.error('Error sending message:', error);
+      // Fallback to mock response
       const botMessage = {
         id: Date.now() + 1,
-        text: randomResponse,
+        text: "Sorry, I'm having trouble connecting right now. Please try again later!",
         sender: 'bot',
         timestamp: new Date()
       };
-      
       setMessages(prev => [...prev, botMessage]);
-    }, 1000);
+    }
   };
 
   if (!isOpen) return null;
