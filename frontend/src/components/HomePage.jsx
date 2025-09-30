@@ -7,6 +7,7 @@ const HomePage = () => {
   const [currentTime, setCurrentTime] = useState('');
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [showChat, setShowChat] = useState(false);
+  const [profileData, setProfileData] = useState(null);
 
   useEffect(() => {
     const updateTime = () => {
