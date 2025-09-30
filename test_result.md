@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the IfalAI portfolio clone backend API with comprehensive tests covering health checks, chat system, profile management, analytics, database integration, and error handling."
+user_problem_statement: "Test the IfalAI portfolio clone frontend with comprehensive UI testing. This is a pixel-perfect clone of https://ifal.me with features including loading screen animation, main page layout, navigation system, theme toggle, chat widget integration, interactive elements, backend integration, and performance testing."
 
 backend:
   - task: "API Health Check"
