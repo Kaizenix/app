@@ -3,7 +3,7 @@ from typing import List
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from chat_service import ChatService
 from models import ChatMessage, ChatMessageCreate, ChatResponse
-from server import get_database
+from database import get_database
 
 router = APIRouter(prefix="/api/chat", tags=["chat"])
 chat_service = ChatService()
