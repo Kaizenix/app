@@ -33,9 +33,7 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
-# Database dependency
-async def get_database():
-    return db
+# Database dependency is now imported from database.py
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
