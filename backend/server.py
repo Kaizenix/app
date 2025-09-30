@@ -59,6 +59,10 @@ app.include_router(api_router)
 app.include_router(chat.router)
 app.include_router(profile.router)
 
+# Import and include analytics router
+from routes import analytics
+app.include_router(analytics.router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
