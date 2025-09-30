@@ -1,1 +1,18 @@
-from motor.motor_asyncio import AsyncIOMotorClient\nimport os\nfrom dotenv import load_dotenv\nfrom pathlib import Path\n\nROOT_DIR = Path(__file__).parent\nload_dotenv(ROOT_DIR / '.env')\n\n# MongoDB connection\nmongo_url = os.environ['MONGO_URL']\nclient = AsyncIOMotorClient(mongo_url)\ndb = client[os.environ['DB_NAME']]\n\nasync def get_database():\n    return db\n\nasync def close_database():\n    client.close()\n
+from motor.motor_asyncio import AsyncIOMotorClient
+import os
+from dotenv import load_dotenv
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')
+
+# MongoDB connection
+mongo_url = os.environ['MONGO_URL']
+client = AsyncIOMotorClient(mongo_url)
+db = client[os.environ['DB_NAME']]
+
+async def get_database():
+    return db
+
+async def close_database():
+    client.close()\n
