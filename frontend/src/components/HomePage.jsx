@@ -85,8 +85,8 @@ const HomePage = () => {
         </div>
 
         {/* Description */}
-        <div className="text-center max-w-2xl mb-16">
-          <p className="text-lg md:text-xl leading-relaxed opacity-80">
+        <div className="text-center max-w-3xl mb-16 px-4">
+          <p className="text-base md:text-lg leading-relaxed opacity-70">
             Hi, I'm Ifal Fahri A, A designer and developer studying Intermediate Engineering. 
             Mainly focused on Web Development and UI/UX Design. I love creating intuitive and 
             visually appealing stuff like this.
