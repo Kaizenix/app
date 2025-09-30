@@ -24,6 +24,39 @@ const HomePage = () => {
     updateTime();
     const interval = setInterval(updateTime, 1000);
 
+    // Load profile data
+    const loadProfile = async () => {
+      try {
+        const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+        const response = await fetch(`${BACKEND_URL}/api/profile/`);
+        if (response.ok) {
+          const data = await response.json();
+          setProfileData(data);
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+      }
+    };
+
+    // Track page visit
+    const trackVisit = async () => {
+      try {
+        const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+        await fetch(`${BACKEND_URL}/api/analytics/visit`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ page: 'home' })
+        });
+      } catch (error) {
+        console.error('Error tracking visit:', error);
+      }
+    };
+
+    loadProfile();
+    trackVisit();
+
     return () => clearInterval(interval);
   }, []);
 
