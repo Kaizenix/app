@@ -3,7 +3,6 @@ import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LoadingScreen from "./components/LoadingScreen";
 import HomePage from "./components/HomePage";
-import { Toaster } from "./components/ui/toaster";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
